@@ -9,8 +9,7 @@
 
 #include<vector>
 #include<cstdint>
-#include"AnimationStructure.h"
-#include"AnimationResource.h"
+
 
 class SkeletonComponent
 {

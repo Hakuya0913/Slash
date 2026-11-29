@@ -76,12 +76,6 @@
     <Filter Include="C++Program\Animation\Player">
       <UniqueIdentifier>{83b04f6f-4fbd-4c48-9dd8-bee1967f62ab}</UniqueIdentifier>
     </Filter>
-    <Filter Include="C++Program\Animation\Skeleton">
-      <UniqueIdentifier>{65ccacf4-854b-4545-8739-6bc500226a58}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="C++Program\Animation\Skeleton\Component">
-      <UniqueIdentifier>{b4c29463-2a28-4ece-afb1-07950c0ba366}</UniqueIdentifier>
-    </Filter>
     <Filter Include="C++Program\Animation\Controller">
       <UniqueIdentifier>{da3f76d7-cfac-48d9-96be-99822f3a6809}</UniqueIdentifier>
     </Filter>
@@ -90,6 +84,12 @@
     </Filter>
     <Filter Include="C++Program\Animation\Loader">
       <UniqueIdentifier>{e4e7a5f2-7b6e-4394-8a6c-b58a07f9fc58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="C++Program\Skeleton">
+      <UniqueIdentifier>{0378377b-d1e8-4b18-9df6-7b8e1935bba2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="C++Program\Skeleton\Component">
+      <UniqueIdentifier>{10d7386e-f1b8-44a2-af4d-588efaadb5bd}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -141,9 +141,6 @@
     <ClCompile Include="C++Program\Animation\AnimationPlayer.cpp">
       <Filter>C++Program\Animation\Player</Filter>
     </ClCompile>
-    <ClCompile Include="C++Program\Animation\SkeletonComponent.cpp">
-      <Filter>C++Program\Animation\Skeleton\Component</Filter>
-    </ClCompile>
     <ClCompile Include="C++Program\Animation\AnimationController.cpp">
       <Filter>C++Program\Animation\Controller</Filter>
     </ClCompile>
@@ -152,6 +149,9 @@
     </ClCompile>
     <ClCompile Include="C++Program\Animation\AnimationLoader.cpp">
       <Filter>C++Program\Animation\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="C++Program\Skeleton\SkeletonComponent.cpp">
+      <Filter>C++Program\Skeleton\Component</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -221,9 +221,6 @@
     <ClInclude Include="C++Program\Animation\AnimationStructure.h">
       <Filter>C++Program\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="C++Program\Animation\SkeletonComponent.h">
-      <Filter>C++Program\Animation\Skeleton\Component</Filter>
-    </ClInclude>
     <ClInclude Include="C++Program\Animation\AnimationController.h">
       <Filter>C++Program\Animation\Controller</Filter>
     </ClInclude>
@@ -232,6 +229,12 @@
     </ClInclude>
     <ClInclude Include="C++Program\Animation\AnimationLoader.h">
       <Filter>C++Program\Animation\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="C++Program\Skeleton\SkeletonComponent.h">
+      <Filter>C++Program\Skeleton\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="C++Program\Skeleton\SkeletonStructure.h">
+      <Filter>C++Program\Skeleton</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

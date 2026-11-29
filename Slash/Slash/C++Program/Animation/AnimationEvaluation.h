@@ -10,6 +10,7 @@ SkeletonPose‚ğ¶¬‚·‚é
 #include<DirectXMath.h>
 #include<directxtk/SimpleMath.h>
 #include"AnimationStructure.h"
+#include"../Skeleton/SkeletonStructure.h"
 
 namespace AnimationEvaluation
 {

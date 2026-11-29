@@ -156,7 +156,6 @@
     <ClCompile Include="C++Program\Animation\AnimationPlayer.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationComponent.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationResource.cpp" />
-    <ClCompile Include="C++Program\Animation\SkeletonComponent.cpp" />
     <ClCompile Include="C++Program\App.cpp" />
     <ClCompile Include="C++Program\Component\Camera.cpp" />
     <ClCompile Include="C++Program\Component\TransformComponent.cpp" />
@@ -170,6 +169,7 @@
     <ClCompile Include="C++Program\Model\ModelComponent.cpp" />
     <ClCompile Include="C++Program\Model\ModelResource.cpp" />
     <ClCompile Include="C++Program\Renderer\ModelRenderer.cpp" />
+    <ClCompile Include="C++Program\Skeleton\SkeletonComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C++Program\Animation\AnimationController.h" />
@@ -179,7 +179,6 @@
     <ClInclude Include="C++Program\Animation\AnimationComponent.h" />
     <ClInclude Include="C++Program\Animation\AnimationResource.h" />
     <ClInclude Include="C++Program\Animation\AnimationStructure.h" />
-    <ClInclude Include="C++Program\Animation\SkeletonComponent.h" />
     <ClInclude Include="C++Program\App.h" />
     <ClInclude Include="C++Program\Component\Camera.h" />
     <ClInclude Include="C++Program\Component\TransformComponent.h" />
@@ -197,6 +196,8 @@
     <ClInclude Include="C++Program\Model\ModelStructure.h" />
     <ClInclude Include="C++Program\Renderer\ModelRenderer.h" />
     <ClInclude Include="C++Program\Renderer\RendererStructure.h" />
+    <ClInclude Include="C++Program\Skeleton\SkeletonComponent.h" />
+    <ClInclude Include="C++Program\Skeleton\SkeletonStructure.h" />
     <ClInclude Include="C++Program\Utility\ComPtr.h" />
   </ItemGroup>
   <ItemGroup>

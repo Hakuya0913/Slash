@@ -10,7 +10,7 @@
 #include"AnimationStructure.h"
 #include"AnimationPlayer.h"
 #include"AnimationController.h"
-#include"SkeletonComponent.h"
+#include"../Skeleton/SkeletonComponent.h"
 
 class AnimationComponent
 {
