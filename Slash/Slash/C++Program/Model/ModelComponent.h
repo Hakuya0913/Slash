@@ -12,7 +12,6 @@
 #include<string>
 #include<assimp/scene.h>
 #include"ModelStructure.h"
-#include"../Animation/AnimationStructure.h"
 
 class ModelComponent
 {
@@ -39,9 +38,6 @@ public:
 
 			size_t			 GetEmbeddedTextureCount()		  const { return embeddedTextures.size(); }
 	const	EmbeddedTexture& GetEmbeddedTexture(size_t index) const { return embeddedTextures.at(index); }
-	
-	const	Skeleton& GetSkeleton() const { return skeleton; }
-	bool	HasSkeleton() const { return skeleton.bones.empty() == false; }
 
 private:
 
@@ -69,7 +65,5 @@ private:
 
 	std::vector<Material>		 materials;
 	std::vector<EmbeddedTexture> embeddedTextures;
-
-	Skeleton skeleton;
 
 };

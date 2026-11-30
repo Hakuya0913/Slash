@@ -34,18 +34,16 @@ public:
 
 	const AnimationResource* GetResource() const { return resource; }
 	const AnimationPlayer& GetPlayer() const { return player; }
-	const AnimationController& GetController() const { return controller; }
 	const SkeletonComponent* GetSkeleton() const { return skeletonComponent; }
 	
-	bool IsPlaying() const { return controller.IsPlaying(); }
-	int32_t GetCurrentAnimationIndex() const { return controller.GetCurrentAnimationIndex(); }
+	bool IsPlaying() const { return player.IsPlaying(); }
+	int32_t GetCurrentAnimationIndex() const { return player.GetCurrentAnimationIndex(); }
 
 private:
 
 	const AnimationResource* resource = nullptr;
 
 	AnimationPlayer player;
-	AnimationController controller;
 
 	SkeletonComponent* skeletonComponent;
 

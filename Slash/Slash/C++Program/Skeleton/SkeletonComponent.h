@@ -9,7 +9,7 @@
 
 #include<vector>
 #include<cstdint>
-
+#include"SkeletonStructure.h"
 
 class SkeletonComponent
 {

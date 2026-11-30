@@ -13,7 +13,7 @@
 #include<directxtk/SimpleMath.h>
 #include"AnimationStructure.h"
 #include"AnimationResource.h"
-#include"SkeletonComponent.h"
+#include"../Skeleton/SkeletonComponent.h"
 
 class AnimationPlayer
 {

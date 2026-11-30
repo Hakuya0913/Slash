@@ -150,7 +150,6 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C++Program\Animation\AnimationController.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationEvaluation.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationLoader.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationPlayer.cpp" />
@@ -172,7 +171,6 @@
     <ClCompile Include="C++Program\Skeleton\SkeletonComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C++Program\Animation\AnimationController.h" />
     <ClInclude Include="C++Program\Animation\AnimationEvaluation.h" />
     <ClInclude Include="C++Program\Animation\AnimationLoader.h" />
     <ClInclude Include="C++Program\Animation\AnimationPlayer.h" />

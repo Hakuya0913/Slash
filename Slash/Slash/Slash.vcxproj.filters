@@ -76,9 +76,6 @@
     <Filter Include="C++Program\Animation\Player">
       <UniqueIdentifier>{83b04f6f-4fbd-4c48-9dd8-bee1967f62ab}</UniqueIdentifier>
     </Filter>
-    <Filter Include="C++Program\Animation\Controller">
-      <UniqueIdentifier>{da3f76d7-cfac-48d9-96be-99822f3a6809}</UniqueIdentifier>
-    </Filter>
     <Filter Include="C++Program\Animation\Evaluation">
       <UniqueIdentifier>{c24ade47-aa2c-4817-918a-85e11160e5d3}</UniqueIdentifier>
     </Filter>
@@ -140,9 +137,6 @@
     </ClCompile>
     <ClCompile Include="C++Program\Animation\AnimationPlayer.cpp">
       <Filter>C++Program\Animation\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="C++Program\Animation\AnimationController.cpp">
-      <Filter>C++Program\Animation\Controller</Filter>
     </ClCompile>
     <ClCompile Include="C++Program\Animation\AnimationEvaluation.cpp">
       <Filter>C++Program\Animation\Evaluation</Filter>
@@ -220,9 +214,6 @@
     </ClInclude>
     <ClInclude Include="C++Program\Animation\AnimationStructure.h">
       <Filter>C++Program\Animation</Filter>
-    </ClInclude>
-    <ClInclude Include="C++Program\Animation\AnimationController.h">
-      <Filter>C++Program\Animation\Controller</Filter>
     </ClInclude>
     <ClInclude Include="C++Program\Animation\AnimationEvaluation.h">
       <Filter>C++Program\Animation\Evaluation</Filter>
