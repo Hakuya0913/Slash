@@ -88,6 +88,9 @@
     <Filter Include="C++Program\Skeleton\Component">
       <UniqueIdentifier>{10d7386e-f1b8-44a2-af4d-588efaadb5bd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="C++Program\Skeleton\Builder">
+      <UniqueIdentifier>{cd44fdf4-e730-4cb4-ae4d-729903859ed3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="C++Program\main.cpp">
@@ -146,6 +149,9 @@
     </ClCompile>
     <ClCompile Include="C++Program\Skeleton\SkeletonComponent.cpp">
       <Filter>C++Program\Skeleton\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="C++Program\Skeleton\SkeletonBuilder.cpp">
+      <Filter>C++Program\Skeleton\Builder</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -226,6 +232,9 @@
     </ClInclude>
     <ClInclude Include="C++Program\Skeleton\SkeletonStructure.h">
       <Filter>C++Program\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="C++Program\Skeleton\SkeletonBuilder.h">
+      <Filter>C++Program\Skeleton\Builder</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
