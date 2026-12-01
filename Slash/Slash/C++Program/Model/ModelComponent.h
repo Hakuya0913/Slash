@@ -39,6 +39,8 @@ public:
 			size_t			 GetEmbeddedTextureCount()		  const { return embeddedTextures.size(); }
 	const	EmbeddedTexture& GetEmbeddedTexture(size_t index) const { return embeddedTextures.at(index); }
 
+	const std::vector<Bone>& GetNodes() const { return nodes; }
+
 private:
 
 	//Assimpを使用した各ロード処理
