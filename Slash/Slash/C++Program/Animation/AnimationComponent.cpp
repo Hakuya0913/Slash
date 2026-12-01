@@ -7,10 +7,6 @@ void AnimationComponent::Init(const AnimationResource* resource, SkeletonCompone
 
 	player.Init(resource, skeleton);
 
-	controller.Init(&player);
-
-	this->skeletonComponent.SetPose(player.GetPose());
-
 }
 
 void AnimationComponent::Update(float deltaTime)
@@ -21,17 +17,15 @@ void AnimationComponent::Update(float deltaTime)
 		return;
 	}
 
-	controller.Update(deltaTime);
-
-	skeletonComponent.SetPose(player.GetPose());
+	player.Update(deltaTime);
 
 }
 
 void AnimationComponent::Release()
 {
 
-	controller.Reset();
-	skeletonComponent.Release();
+	player.Reset();
+	skeletonComponent = nullptr;
 	player.Reset();
 
 	resource = nullptr;
@@ -46,27 +40,27 @@ void AnimationComponent::Play(int32_t animationIndex, bool isLoop, float playbac
 		return;
 	}
 
-	controller.Play(animationIndex, isLoop, playbackSpeed);
+	player.Play(animationIndex, isLoop, playbackSpeed);
 
 }
 
 void AnimationComponent::Stop()
 {
 
-	controller.Stop();
+	player.Stop();
 
 }
 
 void AnimationComponent::ReStart()
 {
 
-	controller.ReStart();
+	player.ReStart();
 
 }
 
 void AnimationComponent::Reset()
 {
 
-	controller.Reset();
+	player.Reset();
 
 }

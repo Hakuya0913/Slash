@@ -9,7 +9,6 @@
 #include<cstdint>
 #include"AnimationStructure.h"
 #include"AnimationPlayer.h"
-#include"AnimationController.h"
 #include"../Skeleton/SkeletonComponent.h"
 
 class AnimationComponent
@@ -45,6 +44,6 @@ private:
 
 	AnimationPlayer player;
 
-	SkeletonComponent* skeletonComponent;
+	SkeletonComponent* skeletonComponent = nullptr;
 
 };

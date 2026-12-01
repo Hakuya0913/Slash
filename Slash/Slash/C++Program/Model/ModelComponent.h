@@ -39,21 +39,20 @@ public:
 			size_t			 GetEmbeddedTextureCount()		  const { return embeddedTextures.size(); }
 	const	EmbeddedTexture& GetEmbeddedTexture(size_t index) const { return embeddedTextures.at(index); }
 
-	const std::vector<Bone>& GetNodes() const { return nodes; }
+	std::vector<Node>& GetNodes() { return nodes; }
+	std::vector<Bone>& GetBones() { return bones; }
 
 private:
 
 	//Assimpを使用した各ロード処理
-	bool LoadScene(	const aiScene* scene);
-	bool LoadNodes(	const aiNode*  node, int32_t parentIndex);
+	bool LoadScene(const aiScene* scene);
+	bool LoadNodes(const aiNode*  node, int32_t parentIndex);
 	bool LoadMeshes(const aiScene* scene);
-	bool LoadMesh(	const aiMesh* mesh);
-	bool LoadBones(	const aiMesh*  mesh, Mesh& result);
+	bool LoadMesh(const aiMesh* mesh);
+	bool LoadBones(const aiMesh*  mesh, Mesh& result);
 	bool LoadMaterials(const aiScene* scene);
 	bool LoadMaterial(const aiScene* scene, const aiMaterial* material);
 	bool LoadEmbeddedTextures(const aiScene* scene);
-
-	void CreateSkeleton();
 
 	TextureReference GetTextureReference(const aiScene* scene, const aiMaterial* material, aiTextureType type);
 

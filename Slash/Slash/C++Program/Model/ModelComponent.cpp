@@ -80,8 +80,6 @@ bool ModelComponent::LoadScene(const aiScene* scene)
 		return false;
 	}
 
-	CreateSkeleton();
-
 	return true;
 
 }
@@ -807,52 +805,6 @@ bool ModelComponent::LoadMaterial(const aiScene* scene, const aiMaterial* materi
 	materials.emplace_back(std::move(result));
 
 	return true;
-
-}
-
-void ModelComponent::CreateSkeleton()
-{
-
-	skeleton.bones.clear();
-	skeleton.bones.reserve(bones.size());
-
-	for (const Bone& bone : bones)
-	{
-
-		BoneInfo boneInfo;
-
-		boneInfo.name = bone.name;
-		boneInfo.offsetMatrix = bone.offsetMatrix;
-		boneInfo.parentIndex = -1;
-
-		if (bone.nodeIndex < nodes.size())
-		{
-
-			const int32_t parentNodeIndex = nodes[bone.nodeIndex].parentIndex;
-
-			if (parentNodeIndex >= 0)
-			{
-
-				for (size_t i = 0; i < bones.size(); ++i)
-				{
-
-					if (bones[i].nodeIndex == parentNodeIndex)
-					{
-
-						boneInfo.parentIndex = i;
-						break;
-
-					}
-
-				}
-
-			}
-
-		}
-
-		skeleton.bones.emplace_back(boneInfo);
-
-	}
 
 }
 
