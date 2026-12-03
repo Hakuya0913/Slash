@@ -24,11 +24,12 @@ public:
 
 private:
 
-	BoneTransform	EvaluateSingleBone(const BoneAnimation& animation, float time);
-	Vector3			EvaluatePosition(const BoneAnimation& animation, float time);
-	Quaternion		EvaluateRotation(const BoneAnimation& animation, float time);
-	Vector3			EvaluateScale(const BoneAnimation& animation, float time);
+	static BoneTransform	EvaluateSingleBone(const BoneAnimation& animation, float time);
+
+	static DirectX::SimpleMath::Vector3			EvaluatePosition(const BoneAnimation& animation, float time);
+	static DirectX::SimpleMath::Quaternion		EvaluateRotation(const BoneAnimation& animation, float time);
+	static DirectX::SimpleMath::Vector3			EvaluateScale(const BoneAnimation& animation, float time);
 	
-	float CalculateInterpolationFactor(float currentTime, float startTime, float endTime);
+	static float CalculateInterpolationFactor(float currentTime, float startTime, float endTime);
 
 };

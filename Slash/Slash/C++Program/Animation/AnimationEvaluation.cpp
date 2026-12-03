@@ -221,6 +221,7 @@ Quaternion AnimationEvaluation::EvaluateRotation(const BoneAnimation& animation,
 
 }
 
+//Scale•]‰¿
 Vector3 AnimationEvaluation::EvaluateScale(const BoneAnimation& animation, float time)
 {
 
