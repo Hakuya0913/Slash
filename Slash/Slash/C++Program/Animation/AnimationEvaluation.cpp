@@ -5,223 +5,6 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-//Ç±ÇÃCPPÇÃÇ›Ç≈égópÇ∑ÇÈä÷êî
-namespace
-{
-
-	//ï‚äÆó¶åvéZ
-	float CalculateInterpolationFactor(float currentTime, float startTime, float endTime)
-	{
-
-		float result;
-
-		const float duration = endTime - startTime;
-
-		if (duration <= 0.0f)
-		{
-			return 0.0f;
-		}
-
-		result = std::clamp(
-			(currentTime - startTime) / duration,
-			0.0f, 1.0f
-		);
-
-		return result;
-
-	}
-
-	//Positionï]âø
-	Vector3 EvaluatePosition(const BoneAnimation& animation, float time)
-	{
-
-		const auto& keys = animation.positionKeys;
-
-		if (keys.empty() == true)
-		{
-			return Vector3::Zero;
-		}
-
-		if (keys.size() == 1)
-		{
-			return keys[0].value;
-		}
-
-		if (time <= keys.front().time)
-		{
-			return keys.front().value;
-		}
-
-		if (time >= keys.back().time)
-		{
-			return keys.back().value;
-		}
-
-		for (size_t i = 0; i < keys.size() - 1; ++i)
-		{
-
-			const auto& current = keys[i];
-			const auto& next = keys[i + 1];
-
-			if (time >= current.time &&
-				time <= next.time)
-			{
-
-				const float factor = CalculateInterpolationFactor(
-					time, current.time, next.time
-				);
-
-				Vector3 result;
-
-				result = Vector3::Lerp(
-					current.value, next.value,
-					factor
-				);
-
-				return result;
-
-			}
-
-		}
-
-		return keys.back().value;
-
-	}
-
-	//Rotationï]âø
-	Quaternion EvaluateRotation(const BoneAnimation& animation, float time)
-	{
-
-		const auto& keys = animation.rotationKeys;
-
-		if (keys.empty() == true)
-		{
-			return Quaternion::Identity;
-		}
-
-		if (keys.size() == 1)
-		{
-			return keys[0].value;
-		}
-
-		if (time <= keys.front().time)
-		{
-			return keys.front().value;
-		}
-
-		if (time >= keys.back().time)
-		{
-			return keys.back().value;
-		}
-
-		for (size_t i = 0; i < keys.size() - 1; ++i)
-		{
-
-			const auto& current = keys[i];
-			const auto& next = keys[i + 1];
-
-			if (time >= current.time &&
-				time <= next.time)
-			{
-
-				const float factor = CalculateInterpolationFactor(
-					time, current.time, next.time
-				);
-
-				Quaternion result;
-
-				Quaternion::Slerp(
-					current.value, next.value,
-					factor,
-					result
-				);
-
-				return result;
-
-			}
-
-		}
-
-		return keys.back().value;
-
-	}
-
-	Vector3 EvaluateScale(const BoneAnimation& animation, float time)
-	{
-
-		const auto& keys = animation.scaleKeys;
-
-		if (keys.empty() == true)
-		{
-			return Vector3::One;
-		}
-
-		if (keys.size() == 1)
-		{
-			return keys[0].value;
-		}
-
-		if (time <= keys.front().time)
-		{
-			return keys.front().value;
-		}
-
-		if (time >= keys.back().time)
-		{
-			return keys.back().value;
-		}
-
-		for (size_t i = 0; i < keys.size() - 1; ++i)
-		{
-
-			const auto& current = keys[i];
-			const auto& next = keys[i + 1];
-
-			if (time >= current.time &&
-				time <= next.time)
-			{
-
-				const float factor = CalculateInterpolationFactor(
-					time, current.time, next.time
-				);
-
-				Vector3 result;
-
-				result = Vector3::Lerp(
-					current.value, next.value,
-					factor
-				);
-
-				return result;
-
-			}
-
-		}
-
-		return keys.back().value;
-
-	}
-
-	BoneTransform EvaluateSingleBone(const BoneAnimation& animation, float time)
-	{
-
-		const Vector3	 position = EvaluatePosition(animation, time);
-		const Quaternion rotation = EvaluateRotation(animation, time);
-		const Vector3	 scale = EvaluateScale(animation, time);
-
-		BoneTransform result;
-
-		result.transform =
-			Matrix::CreateScale(scale) *
-			Matrix::CreateFromQuaternion(rotation) *
-			Matrix::CreateTranslation(position);
-
-		return result;
-
-	}
-
-}
-
 SkeletonPose AnimationEvaluation::Evaluate(
 	const AnimationClip& clip,
 	const Skeleton& skeleton,
@@ -305,4 +88,213 @@ SkeletonPose AnimationEvaluation::Evaluate(
 
 }
 
+BoneTransform AnimationEvaluation::EvaluateSingleBone(const BoneAnimation& animation, float time)
+{
 
+	const Vector3	 position = EvaluatePosition(animation, time);
+	const Quaternion rotation = EvaluateRotation(animation, time);
+	const Vector3	 scale = EvaluateScale(animation, time);
+
+	BoneTransform result;
+
+	result.transform =
+		Matrix::CreateScale(scale) *
+		Matrix::CreateFromQuaternion(rotation) *
+		Matrix::CreateTranslation(position);
+
+	return result;
+
+}
+
+//Positionï]âø
+Vector3 AnimationEvaluation::EvaluatePosition(const BoneAnimation& animation, float time)
+{
+
+	const auto& keys = animation.positionKeys;
+
+	if (keys.empty() == true)
+	{
+		return Vector3::Zero;
+	}
+
+	if (keys.size() == 1)
+	{
+		return keys[0].value;
+	}
+
+	if (time <= keys.front().time)
+	{
+		return keys.front().value;
+	}
+
+	if (time >= keys.back().time)
+	{
+		return keys.back().value;
+	}
+
+	for (size_t i = 0; i < keys.size() - 1; ++i)
+	{
+
+		const auto& current = keys[i];
+		const auto& next = keys[i + 1];
+
+		if (time >= current.time &&
+			time <= next.time)
+		{
+
+			const float factor = CalculateInterpolationFactor(
+				time, current.time, next.time
+			);
+
+			Vector3 result;
+
+			result = Vector3::Lerp(
+				current.value, next.value,
+				factor
+			);
+
+			return result;
+
+		}
+
+	}
+
+	return keys.back().value;
+
+}
+
+//Rotationï]âø
+Quaternion AnimationEvaluation::EvaluateRotation(const BoneAnimation& animation, float time)
+{
+
+	const auto& keys = animation.rotationKeys;
+
+	if (keys.empty() == true)
+	{
+		return Quaternion::Identity;
+	}
+
+	if (keys.size() == 1)
+	{
+		return keys[0].value;
+	}
+
+	if (time <= keys.front().time)
+	{
+		return keys.front().value;
+	}
+
+	if (time >= keys.back().time)
+	{
+		return keys.back().value;
+	}
+
+	for (size_t i = 0; i < keys.size() - 1; ++i)
+	{
+
+		const auto& current = keys[i];
+		const auto& next = keys[i + 1];
+
+		if (time >= current.time &&
+			time <= next.time)
+		{
+
+			const float factor = CalculateInterpolationFactor(
+				time, current.time, next.time
+			);
+
+			Quaternion result;
+
+			Quaternion::Slerp(
+				current.value, next.value,
+				factor,
+				result
+			);
+
+			return result;
+
+		}
+
+	}
+
+	return keys.back().value;
+
+}
+
+Vector3 AnimationEvaluation::EvaluateScale(const BoneAnimation& animation, float time)
+{
+
+	const auto& keys = animation.scaleKeys;
+
+	if (keys.empty() == true)
+	{
+		return Vector3::One;
+	}
+
+	if (keys.size() == 1)
+	{
+		return keys[0].value;
+	}
+
+	if (time <= keys.front().time)
+	{
+		return keys.front().value;
+	}
+
+	if (time >= keys.back().time)
+	{
+		return keys.back().value;
+	}
+
+	for (size_t i = 0; i < keys.size() - 1; ++i)
+	{
+
+		const auto& current = keys[i];
+		const auto& next = keys[i + 1];
+
+		if (time >= current.time &&
+			time <= next.time)
+		{
+
+			const float factor = CalculateInterpolationFactor(
+				time, current.time, next.time
+			);
+
+			Vector3 result;
+
+			result = Vector3::Lerp(
+				current.value, next.value,
+				factor
+			);
+
+			return result;
+
+		}
+
+	}
+
+	return keys.back().value;
+
+}
+
+//ï‚äÆó¶åvéZ
+float AnimationEvaluation::CalculateInterpolationFactor(float currentTime, float startTime, float endTime)
+{
+
+	float result;
+
+	const float duration = endTime - startTime;
+
+	if (duration <= 0.0f)
+	{
+		return 0.0f;
+	}
+
+	result = std::clamp(
+		(currentTime - startTime) / duration,
+		0.0f, 1.0f
+	);
+
+	return result;
+
+}

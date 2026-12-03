@@ -12,13 +12,23 @@ SkeletonPoseÇê∂ê¨Ç∑ÇÈ
 #include"AnimationStructure.h"
 #include"../Skeleton/SkeletonStructure.h"
 
-namespace AnimationEvaluation
+class AnimationEvaluation
 {
+public:
 
-	SkeletonPose Evaluate(
+	static SkeletonPose Evaluate(
 		const AnimationClip& clip,
 		const Skeleton& skeleton,
 		float time
 	);
 
-}
+private:
+
+	BoneTransform	EvaluateSingleBone(const BoneAnimation& animation, float time);
+	Vector3			EvaluatePosition(const BoneAnimation& animation, float time);
+	Quaternion		EvaluateRotation(const BoneAnimation& animation, float time);
+	Vector3			EvaluateScale(const BoneAnimation& animation, float time);
+	
+	float CalculateInterpolationFactor(float currentTime, float startTime, float endTime);
+
+};

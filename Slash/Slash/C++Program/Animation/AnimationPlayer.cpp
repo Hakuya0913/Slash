@@ -11,30 +11,6 @@ void AnimationPlayer::Init(const AnimationResource* resource, SkeletonComponent*
 	this->resource = resource;
 	this->skeletonComponent = skeletonComponent;
 
-	if (this->skeletonComponent == nullptr)
-	{
-		return;
-	}
-
-	auto& pose = this->skeletonComponent->GetPose();
-	auto& skeleton = this->skeletonComponent->GetSkeleton();
-
-	pose.boneTransforms.clear();
-
-	if (resource == nullptr)
-	{
-		return;
-	}
-
-	pose.boneTransforms.resize(skeleton.bones.size());
-
-	for (BoneTransform& transform : pose.boneTransforms)
-	{
-
-		transform.transform = Matrix::Identity;
-
-	}
-
 }
 
 void AnimationPlayer::Update(float deltaTime)
@@ -116,27 +92,10 @@ void AnimationPlayer::Reset()
 
 	state = AnimationState{};
 
-	if (skeletonComponent == nullptr)
-	{
-		return;
-	}
-
-	auto& pose = skeletonComponent->GetPose();
-	auto& skeleton = skeletonComponent->GetSkeleton();
-	
-	pose.boneTransforms.clear();
-
-	if (resource == nullptr)
-	{
-		return;
-	}
-
-	pose.boneTransforms.resize(skeleton.bones.size());
-
-	for (BoneTransform& transform : pose.boneTransforms)
+	if (skeletonComponent != nullptr)
 	{
 
-		transform.transform = Matrix::Identity;
+		skeletonComponent->ResetPose();
 
 	}
 

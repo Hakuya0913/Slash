@@ -43,7 +43,7 @@ private:
 
 	const AnimationResource* resource = nullptr;
 
-	SkeletonComponent* skeletonComponent;	//操作する対象ボーン
+	SkeletonComponent* skeletonComponent = nullptr;	//操作する対象ボーン
 
 	//再生状態
 	AnimationState state;
