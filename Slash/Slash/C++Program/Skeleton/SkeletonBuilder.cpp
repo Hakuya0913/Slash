@@ -12,10 +12,10 @@ Skeleton SkeletonBuilder::Build(
 	skeleton.bones.clear();
 	skeleton.bones.reserve(bones.size());
 
-	//NodeIndexã‹ã‚‰BoneIndexã‚’æ¤œç´¢ã™ã‚‹ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«
+	//NodeIndex‚©‚çBoneIndex‚ğŒŸõ‚·‚é—p‚Ìƒe[ƒuƒ‹
 	std::vector<int32_t> nodeToBoneIndex(nodes.size(), -1);
 
-	//å„BoneãŒå¯¾å¿œã™ã‚‹Nodeã‚’ç™»éŒ²
+	//ŠeBone‚ª‘Î‰‚·‚éNode‚ğ“o˜^
 	for (size_t i = 0;i < bones.size();++i)
 	{
 
@@ -30,7 +30,7 @@ Skeleton SkeletonBuilder::Build(
 
 	}
 
-	//Skeletonã®Boneæƒ…å ±æ§‹ç¯‰
+	//Skeleton‚ÌBoneî•ñ\’z
 	for (const Bone& bone : bones)
 	{
 
@@ -40,19 +40,19 @@ Skeleton SkeletonBuilder::Build(
 		boneInfo.offsetMatrix = bone.offsetMatrix;
 		boneInfo.parentIndex = -1;
 
-		//Boneã«å¯¾å¿œã™ã‚‹NodeãŒå­˜åœ¨ã™ã‚‹å ´åˆ
+		//Bone‚É‘Î‰‚·‚éNode‚ª‘¶İ‚·‚éê‡
 		if (bone.nodeIndex < nodes.size())
 		{
 
 			const int32_t parentNodeIndex = nodes[bone.nodeIndex].parentIndex;
 
-			//è¦ªNodeãŒå­˜åœ¨ã™ã‚‹å ´åˆ
+			//eNode‚ª‘¶İ‚·‚éê‡
 			if (parentNodeIndex >= 0 &&
 				parentNodeIndex < nodes.size()
 				)
 			{
 
-				//è¦ªNodeãŒBoneã§ã‚‚ã‚ã‚‹ãªã‚‰è¦ªBoneã‚’è¨­å®š
+				//eNode‚ªBone‚Å‚à‚ ‚é‚È‚çeBone‚ğİ’è
 				boneInfo.parentIndex = nodeToBoneIndex[parentNodeIndex];
 
 			}

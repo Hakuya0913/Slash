@@ -2,7 +2,7 @@
 
 /*
 
-Skeletonã®æ§‹é€ ä½“ã‚’ã¾ã¨ã‚ã‚‹
+Skeleton‚Ì\‘¢‘Ì‚ð‚Ü‚Æ‚ß‚é
 
 */
 
@@ -16,11 +16,26 @@ struct BoneInfo
 
 	std::string name;
 
-	//Modelç©ºé–“ã‹ã‚‰è¦‹ãŸãƒœãƒ¼ãƒ³ã®é€†ãƒã‚¤ãƒ³ãƒ‰è¡Œåˆ—
-	DirectX::XMFLOAT4X4 offsetMatrix;
-
-	//è¦ªãƒœãƒ¼ãƒ³ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	//eƒ{[ƒ“ƒCƒ“ƒfƒbƒNƒX
 	int32_t parentIndex = -1;
+
+	//Model‹óŠÔ‚©‚çŒ©‚½ƒ{[ƒ“‚Ì‹tƒoƒCƒ“ƒhs—ñ
+	DirectX::XMFLOAT4X4 offsetMatrix =
+	{
+		1.0f,0.0f,0.0f,0.0f,
+		0.0f,1.0f,0.0f,0.0f,
+		0.0f,0.0f,1.0f,0.0f,
+		0.0f,0.0f,0.0f,1.0f
+	};
+
+	//ƒoƒCƒ“ƒhƒ|[ƒYŽž‚Ìƒ[ƒJƒ‹•ÏŠ·s—ñ
+	DirectX::XMFLOAT4X4 bindLocalTransform =
+	{
+		1.0f,0.0f,0.0f,0.0f,
+		0.0f,1.0f,0.0f,0.0f,
+		0.0f,0.0f,1.0f,0.0f,
+		0.0f,0.0f,0.0f,1.0f
+	};
 
 };
 
@@ -34,6 +49,7 @@ struct Skeleton
 struct BoneTransform
 {
 
+	//Œ»Ý‚Ìƒ[ƒJƒ‹•ÏŠ·s—ñ
 	DirectX::XMFLOAT4X4 transform =
 	{
 		1.0f,0.0f,0.0f,0.0f,
@@ -44,11 +60,11 @@ struct BoneTransform
 
 };
 
-//Skeletonã®ç¾åœ¨ã®å§¿å‹¢
+//Skeleton‚ÌŒ»Ý‚ÌŽp¨
 struct SkeletonPose
 {
 
-	//å„ãƒœãƒ¼ãƒ³ã®ç¾åœ¨ã®å¤‰æ›
+	//Šeƒ{[ƒ“‚ÌŒ»Ý‚Ìƒ[ƒJƒ‹•ÏŠ·
 	std::vector<BoneTransform> boneTransforms;
 
 };
