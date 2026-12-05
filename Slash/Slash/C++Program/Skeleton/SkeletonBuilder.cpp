@@ -1,6 +1,9 @@
 #include"SkeletonBuilder.h"
 #include<utility>
 
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
+
 Skeleton SkeletonBuilder::Build(
 	const std::vector<Node>& nodes,
 	const std::vector<Bone>& bones
@@ -40,27 +43,43 @@ Skeleton SkeletonBuilder::Build(
 		boneInfo.offsetMatrix = bone.offsetMatrix;
 		boneInfo.parentIndex = -1;
 
-		//Boneに対応するNodeが存在する場合
-		if (bone.nodeIndex < nodes.size())
+		//バインドポーズ初期化
+		XMMATRIX bindLocalMatrix = XMMatrixIdentity();
+
+		//Boneに対応するNodeが存在する
+		if (bone.nodeIndex >= 0 && bone.nodeIndex < nodes.size())
 		{
 
-			const int32_t parentNodeIndex = nodes[bone.nodeIndex].parentIndex;
+			int32_t currentNodeIndex = bone.nodeIndex;
 
-			//親Nodeが存在する場合
-			if (parentNodeIndex >= 0 &&
-				parentNodeIndex < nodes.size()
-				)
+			//Node階層を親方向にたどる
+			while (currentNodeIndex >= 0 && currentNodeIndex < nodes.size())
 			{
 
-				//親NodeがBoneでもあるなら親Boneを設定
-				boneInfo.parentIndex = nodeToBoneIndex[parentNodeIndex];
+				const Node& node = nodes[currentNodeIndex];
+
+				//現在のNodeのローカル変換を取得
+				XMMATRIX localMatrix = XMLoadFloat4x4(&node.localTransform);
+
+				//ローカル変換を合成
+				bindLocalMatrix = XMMatrixMultiply(bindLocalMatrix, localMatrix);
+
+				const int32_t parentNodeIndex = node.parentIndex;
+
+				//親Nodeが存在しない場合
+				if (parentNodeIndex < 0 || parentNodeIndex >= nodes.size())
+				{
+					break;
+				}
+
+				//親NodeがBoneが確認
+				const int32_t parentBoneIndex = nodeToBoneIndex[parentNodeIndex];
+
+				//親NodeがBoneの存在
 
 			}
 
 		}
-
-		skeleton.bones.emplace_back(std::move(boneInfo));
-
 	}
 
 	return skeleton;
