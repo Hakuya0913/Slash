@@ -75,11 +75,25 @@ Skeleton SkeletonBuilder::Build(
 				//親NodeがBoneが確認
 				const int32_t parentBoneIndex = nodeToBoneIndex[parentNodeIndex];
 
-				//親NodeがBoneの存在
+				//親NodeがBoneの場合
+				if (parentBoneIndex >= 0)
+				{
+
+					boneInfo.parentIndex = parentBoneIndex;
+					break;
+
+				}
+
+				//親Nodeへ移動
+				currentNodeIndex = parentNodeIndex;
 
 			}
-
+			
 		}
+
+		//バインドポーズを保存
+		XMStoreFloat4x4(&boneInfo.bindLocalTransform, bindLocalMatrix);
+
 	}
 
 	return skeleton;
