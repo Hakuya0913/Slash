@@ -11,8 +11,6 @@ Bone BoneBuilder::Build(
 {
 
 	Bone result;
-
-	result.bones.clear();
 	result.bones.reserve(bones.size());
 
 	//NodeIndexからBoneIndexを検索する用のテーブル
@@ -33,7 +31,7 @@ Bone BoneBuilder::Build(
 
 	}
 
-	//SkeletonのBone情報構築
+	//Bone情報構築
 	for (const ModelBone& bone : bones)
 	{
 
@@ -46,15 +44,22 @@ Bone BoneBuilder::Build(
 		//バインドポーズ初期化
 		XMMATRIX bindLocalMatrix = XMMatrixIdentity();
 
-		//Boneに対応するNodeが存在する
-		if (bone.nodeIndex >= 0 && bone.nodeIndex < nodes.size())
+		//Boneに対応するNodeが存在する場合
+		if (bone.nodeIndex < nodes.size())
 		{
 
-			int32_t currentNodeIndex = bone.nodeIndex;
+			size_t currentNodeIndex = bone.nodeIndex;
 
 			//Node階層を親方向にたどる
-			while (currentNodeIndex >= 0 && currentNodeIndex < nodes.size())
+			size_t traversedNodes = 0;
+			while (currentNodeIndex < nodes.size())
 			{
+
+				//循環対策
+				if (++traversedNodes >= nodes.size())
+				{
+					break;
+				}
 
 				const Node& node = nodes[currentNodeIndex];
 
