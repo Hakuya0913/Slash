@@ -5,14 +5,14 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-SkeletonPose AnimationEvaluation::Evaluate(
+BonePose AnimationEvaluation::Evaluate(
 	const AnimationClip& clip,
-	const Skeleton& skeleton,
+	const Bone& skeleton,
 	float time
 )
 {
 
-	SkeletonPose pose;
+	BonePose pose;
 
 	pose.boneTransforms.resize(skeleton.bones.size());
 
@@ -61,7 +61,7 @@ SkeletonPose AnimationEvaluation::Evaluate(
 
 			boneTransform = EvaluateSingleBone(*animation, evaluateTime);
 
-			localTransform = boneTransform.transform;
+			localTransform = boneTransform.localTransform;
 
 		}
 
@@ -70,15 +70,15 @@ SkeletonPose AnimationEvaluation::Evaluate(
 			static_cast<size_t>(bone.parentIndex) < pose.boneTransforms.size())
 		{
 
-			const Matrix& parentTransform = pose.boneTransforms[bone.parentIndex].transform;
+			const Matrix& parentTransform = pose.boneTransforms[bone.parentIndex].localTransform;
 
-			pose.boneTransforms[boneIndex].transform = parentTransform * localTransform;
+			pose.boneTransforms[boneIndex].localTransform = parentTransform * localTransform;
 
 		}
 		else
 		{
 
-			pose.boneTransforms[boneIndex].transform = localTransform;
+			pose.boneTransforms[boneIndex].localTransform = localTransform;
 
 		}
 
@@ -97,7 +97,7 @@ BoneTransform AnimationEvaluation::EvaluateSingleBone(const BoneAnimation& anima
 
 	BoneTransform result;
 
-	result.transform =
+	result.localTransform =
 		Matrix::CreateScale(scale) *
 		Matrix::CreateFromQuaternion(rotation) *
 		Matrix::CreateTranslation(position);

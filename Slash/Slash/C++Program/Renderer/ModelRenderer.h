@@ -18,7 +18,7 @@ FBXモデルを表示する
 #include"../Component/TransformComponent.h"
 #include"../Model/ModelResource.h"
 #include"../Animation/AnimationStructure.h"
-#include"../Skeleton/SkeletonComponent.h"
+#include"../Bone/BoneComponent.h"
 
 class ModelRenderer
 {
@@ -33,7 +33,7 @@ public:
 		const ModelComponent& model,
 		const ModelResource& resource,
 		const TransformComponent& transform,
-		const SkeletonComponent& skeleton
+		const BoneComponent& skeleton
 	);
 
 private:
@@ -48,7 +48,7 @@ private:
 	//更新処理
 	void UpdateTransformBuffer(const TransformComponent& transform);
 	void UpdateMaterialBuffer(const Material& material);
-	void UpdateBoneBuffer(const ModelComponent& model, const SkeletonComponent& skeleton);
+	void UpdateBoneBuffer(const ModelComponent& model, const BoneComponent& skeleton);
 
 	//DX11Object
 	ComPtr<ID3D11Device> device;

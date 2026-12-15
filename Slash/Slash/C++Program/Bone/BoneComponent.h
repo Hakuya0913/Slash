@@ -9,30 +9,30 @@
 
 #include<vector>
 #include<cstdint>
-#include"SkeletonStructure.h"
+#include"BoneStructure.h"
 
-class SkeletonComponent
+class BoneComponent
 {
 public:
 
-	SkeletonComponent() = default;
-	~SkeletonComponent() = default;
+	BoneComponent() = default;
+	~BoneComponent() = default;
 
-	void Init(const Skeleton& skeleton);
+	void Init(const Bone& skeleton);
 
 	//姿勢の初期化
 	void ResetPose();
 
 	//Getter
-	Skeleton& GetSkeleton() { return skeleton; }
-	SkeletonPose& GetPose() { return pose; }
+	Bone& GetSkeleton() { return skeleton; }
+	BonePose& GetPose() { return pose; }
 	BoneTransform& GetBoneTransform(size_t boneIndex) { return pose.boneTransforms.at(boneIndex); }
 	size_t GetBoneCount() const { return pose.boneTransforms.size(); }
 	bool HasPose() const { return pose.boneTransforms.empty() == false; }	//Poseが設定されているか
 
 private:
 
-	Skeleton skeleton;	//ボーン本体
-	SkeletonPose pose;	//ボーンの現在の姿勢
+	Bone skeleton;	//ボーン本体
+	BonePose pose;	//ボーンの現在の姿勢
 
 };

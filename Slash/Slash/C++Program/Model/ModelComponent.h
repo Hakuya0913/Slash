@@ -31,7 +31,7 @@ public:
 	const	Node&	GetNode(size_t index)	const	{ return nodes.at(index); }
 
 			size_t	GetBoneCount()			const	{ return bones.size(); }
-	const	Bone&	GetBone(size_t index)	const	{ return bones.at(index); }
+	const	ModelBone&	GetBone(size_t index)	const	{ return bones.at(index); }
 
 			size_t		GetMaterialCount()		  const { return materials.size(); }
 	const	Material&	GetMaterial(size_t index) const { return materials.at(index); }
@@ -40,7 +40,7 @@ public:
 	const	EmbeddedTexture& GetEmbeddedTexture(size_t index) const { return embeddedTextures.at(index); }
 
 	std::vector<Node>& GetNodes() { return nodes; }
-	std::vector<Bone>& GetBones() { return bones; }
+	std::vector<ModelBone>& GetBones() { return bones; }
 
 private:
 
@@ -62,7 +62,7 @@ private:
 
 	std::vector<Mesh> meshes;
 	std::vector<Node> nodes;
-	std::vector<Bone> bones;
+	std::vector<ModelBone> bones;
 
 	std::vector<Material>		 materials;
 	std::vector<EmbeddedTexture> embeddedTextures;

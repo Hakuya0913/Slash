@@ -39,7 +39,7 @@ struct BoneInfo
 
 };
 
-struct Skeleton
+struct Bone
 {
 
 	std::vector<BoneInfo> bones;
@@ -50,7 +50,7 @@ struct BoneTransform
 {
 
 	//現在のローカル変換行列
-	DirectX::XMFLOAT4X4 transform =
+	DirectX::XMFLOAT4X4 localTransform =
 	{
 		1.0f,0.0f,0.0f,0.0f,
 		0.0f,1.0f,0.0f,0.0f,
@@ -61,7 +61,7 @@ struct BoneTransform
 };
 
 //Skeletonの現在の姿勢
-struct SkeletonPose
+struct BonePose
 {
 
 	//各ボーンの現在のローカル変換

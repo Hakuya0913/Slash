@@ -1,6 +1,6 @@
-#include"SkeletonComponent.h"
+#include"BoneComponent.h"
 
-void SkeletonComponent::Init(const Skeleton& skeleton)
+void BoneComponent::Init(const Bone& skeleton)
 {
 
 	this->skeleton = skeleton;
@@ -13,13 +13,13 @@ void SkeletonComponent::Init(const Skeleton& skeleton)
 
 }
 
-void SkeletonComponent::ResetPose()
+void BoneComponent::ResetPose()
 {
 	
 	//全ボーンのTransformを単位行列に初期化
 	for (auto& bone : pose.boneTransforms)
 	{
-		bone.transform = DirectX::SimpleMath::Matrix::Identity;
+		bone.localTransform = DirectX::SimpleMath::Matrix::Identity;
 	}
 
 }

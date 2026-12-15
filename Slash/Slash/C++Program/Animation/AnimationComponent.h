@@ -9,7 +9,7 @@
 #include<cstdint>
 #include"AnimationStructure.h"
 #include"AnimationPlayer.h"
-#include"../Skeleton/SkeletonComponent.h"
+#include"../Bone/BoneComponent.h"
 
 class AnimationComponent
 {
@@ -18,7 +18,7 @@ public:
 	AnimationComponent() = default;
 	~AnimationComponent() = default;
 
-	void Init(const AnimationResource* resource, SkeletonComponent* skeleton);
+	void Init(const AnimationResource* resource, BoneComponent* skeleton);
 
 	void Update(float deltaTime);
 
@@ -33,7 +33,7 @@ public:
 
 	const AnimationResource* GetResource() const { return resource; }
 	const AnimationPlayer& GetPlayer() const { return player; }
-	const SkeletonComponent* GetSkeleton() const { return skeletonComponent; }
+	const BoneComponent* GetSkeleton() const { return skeletonComponent; }
 	
 	bool IsPlaying() const { return player.IsPlaying(); }
 	int32_t GetCurrentAnimationIndex() const { return player.GetCurrentAnimationIndex(); }
@@ -44,6 +44,6 @@ private:
 
 	AnimationPlayer player;
 
-	SkeletonComponent* skeletonComponent = nullptr;
+	BoneComponent* skeletonComponent = nullptr;
 
 };

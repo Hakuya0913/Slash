@@ -303,7 +303,7 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 		if (boneIndex == UINT32_MAX)
 		{
 
-			Bone bone;
+			ModelBone bone;
 
 			bone.name		= boneName;
 			bone.nodeIndex  = FindNodeIndex(boneName);

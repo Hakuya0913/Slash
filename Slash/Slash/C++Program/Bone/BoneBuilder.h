@@ -6,17 +6,17 @@ Skeletonを生成する計算クラス
 
 */
 
-#include"SkeletonStructure.h"
+#include"BoneStructure.h"
 #include"../Model/ModelStructure.h"
 #include<vector>
 
-class SkeletonBuilder
+class BoneBuilder
 {
 public:
 
-	static Skeleton Build(
+	static Bone Build(
 		const std::vector<Node>& nodes,
-		const std::vector<Bone>& bones
+		const std::vector<ModelBone>& bones
 	);
 
 private:

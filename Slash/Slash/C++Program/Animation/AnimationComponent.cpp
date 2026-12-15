@@ -1,6 +1,6 @@
 #include"AnimationComponent.h"
 
-void AnimationComponent::Init(const AnimationResource* resource, SkeletonComponent* skeleton)
+void AnimationComponent::Init(const AnimationResource* resource, BoneComponent* skeleton)
 {
 
 	this->resource = resource;

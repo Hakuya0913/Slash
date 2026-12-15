@@ -156,6 +156,8 @@
     <ClCompile Include="C++Program\Animation\AnimationComponent.cpp" />
     <ClCompile Include="C++Program\Animation\AnimationResource.cpp" />
     <ClCompile Include="C++Program\App.cpp" />
+    <ClCompile Include="C++Program\Bone\BoneBuilder.cpp" />
+    <ClCompile Include="C++Program\Bone\BoneComponent.cpp" />
     <ClCompile Include="C++Program\Component\Camera.cpp" />
     <ClCompile Include="C++Program\Component\TransformComponent.cpp" />
     <ClCompile Include="C++Program\Core\GraphicsDevice.cpp" />
@@ -168,8 +170,6 @@
     <ClCompile Include="C++Program\Model\ModelComponent.cpp" />
     <ClCompile Include="C++Program\Model\ModelResource.cpp" />
     <ClCompile Include="C++Program\Renderer\ModelRenderer.cpp" />
-    <ClCompile Include="C++Program\Skeleton\SkeletonBuilder.cpp" />
-    <ClCompile Include="C++Program\Skeleton\SkeletonComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C++Program\Animation\AnimationEvaluation.h" />
@@ -179,6 +179,9 @@
     <ClInclude Include="C++Program\Animation\AnimationResource.h" />
     <ClInclude Include="C++Program\Animation\AnimationStructure.h" />
     <ClInclude Include="C++Program\App.h" />
+    <ClInclude Include="C++Program\Bone\BoneBuilder.h" />
+    <ClInclude Include="C++Program\Bone\BoneComponent.h" />
+    <ClInclude Include="C++Program\Bone\BoneStructure.h" />
     <ClInclude Include="C++Program\Component\Camera.h" />
     <ClInclude Include="C++Program\Component\TransformComponent.h" />
     <ClInclude Include="C++Program\Core\ConstantCore.h" />
@@ -195,9 +198,6 @@
     <ClInclude Include="C++Program\Model\ModelStructure.h" />
     <ClInclude Include="C++Program\Renderer\ModelRenderer.h" />
     <ClInclude Include="C++Program\Renderer\RendererStructure.h" />
-    <ClInclude Include="C++Program\Skeleton\SkeletonBuilder.h" />
-    <ClInclude Include="C++Program\Skeleton\SkeletonComponent.h" />
-    <ClInclude Include="C++Program\Skeleton\SkeletonStructure.h" />
     <ClInclude Include="C++Program\Utility\ComPtr.h" />
   </ItemGroup>
   <ItemGroup>

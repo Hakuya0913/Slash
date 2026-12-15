@@ -345,7 +345,7 @@ void ModelRenderer::UpdateMaterialBuffer(const Material& material)
 
 }
 
-void ModelRenderer::UpdateBoneBuffer(const ModelComponent& model, const Skeleton& skeleton, const SkeletonPose& pose)
+void ModelRenderer::UpdateBoneBuffer(const ModelComponent& model, const Bone& skeleton, const BonePose& pose)
 {
 
 	boneData.boneMatrices.fill(Matrix::Identity);
@@ -381,7 +381,7 @@ void ModelRenderer::UpdateBoneBuffer(const ModelComponent& model, const Skeleton
 		if (skeletonBoneIndex >= poseBoneCount)			continue;
 
 
-		const Matrix& boneTransform = pose.boneTransforms[skeletonBoneIndex].transform;
+		const Matrix& boneTransform = pose.boneTransforms[skeletonBoneIndex].localTransform;
 
 		Matrix offsetMatrix = XMLoadFloat4x4(&modelBone.offsetMatrix);
 		Matrix finalMatrix = boneTransform * offsetMatrix;
@@ -420,8 +420,8 @@ void ModelRenderer::Render(
 	const ModelComponent& model,
 	const ModelResource& resource,
 	const TransformComponent& transform,
-	const Skeleton& skeleton,
-	const SkeletonPose& pose
+	const Bone& skeleton,
+	const BonePose& pose
 )
 {
 

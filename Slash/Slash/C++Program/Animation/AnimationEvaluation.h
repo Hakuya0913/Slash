@@ -10,15 +10,15 @@ SkeletonPoseÇê∂ê¨Ç∑ÇÈ
 #include<DirectXMath.h>
 #include<directxtk/SimpleMath.h>
 #include"AnimationStructure.h"
-#include"../Skeleton/SkeletonStructure.h"
+#include"../Bone/BoneStructure.h"
 
 class AnimationEvaluation
 {
 public:
 
-	static SkeletonPose Evaluate(
+	static BonePose Evaluate(
 		const AnimationClip& clip,
-		const Skeleton& skeleton,
+		const Bone& skeleton,
 		float time
 	);
 

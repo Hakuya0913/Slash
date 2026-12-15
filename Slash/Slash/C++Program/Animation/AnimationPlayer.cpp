@@ -5,7 +5,7 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-void AnimationPlayer::Init(const AnimationResource* resource, SkeletonComponent* skeletonComponent)
+void AnimationPlayer::Init(const AnimationResource* resource, BoneComponent* skeletonComponent)
 {
 
 	this->resource = resource;

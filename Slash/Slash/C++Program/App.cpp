@@ -146,8 +146,8 @@ void App::Update() {
 			//camera.Update();
 			camera.Update();
 
-			Skeleton skeleton;
-			SkeletonPose skeletonPose;
+			Bone skeleton;
+			BonePose skeletonPose;
 
 			modelRenderer.Render(radDoll.model, radDoll.resource, radDoll.transform, skeleton, skeletonPose);
 			modelRenderer.Render(effole.model, effole.resource, effole.transform, skeleton, skeletonPose);

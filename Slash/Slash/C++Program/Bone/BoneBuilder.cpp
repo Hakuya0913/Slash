@@ -1,19 +1,19 @@
-#include"SkeletonBuilder.h"
+#include"BoneBuilder.h"
 #include<utility>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Skeleton SkeletonBuilder::Build(
+Bone BoneBuilder::Build(
 	const std::vector<Node>& nodes,
-	const std::vector<Bone>& bones
+	const std::vector<ModelBone>& bones
 )
 {
 
-	Skeleton skeleton;
+	Bone result;
 
-	skeleton.bones.clear();
-	skeleton.bones.reserve(bones.size());
+	result.bones.clear();
+	result.bones.reserve(bones.size());
 
 	//NodeIndexからBoneIndexを検索する用のテーブル
 	std::vector<int32_t> nodeToBoneIndex(nodes.size(), -1);
@@ -22,7 +22,7 @@ Skeleton SkeletonBuilder::Build(
 	for (size_t i = 0;i < bones.size();++i)
 	{
 
-		const Bone& bone = bones[i];
+		const ModelBone& bone = bones[i];
 
 		if (bone.nodeIndex < nodes.size())
 		{
@@ -34,7 +34,7 @@ Skeleton SkeletonBuilder::Build(
 	}
 
 	//SkeletonのBone情報構築
-	for (const Bone& bone : bones)
+	for (const ModelBone& bone : bones)
 	{
 
 		BoneInfo boneInfo;
@@ -94,8 +94,11 @@ Skeleton SkeletonBuilder::Build(
 		//バインドポーズを保存
 		XMStoreFloat4x4(&boneInfo.bindLocalTransform, bindLocalMatrix);
 
+		//返り値用変数に移す
+		result.bones.emplace_back(std::move(boneInfo));
+
 	}
 
-	return skeleton;
+	return result;
 
 }

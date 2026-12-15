@@ -13,7 +13,7 @@
 #include<directxtk/SimpleMath.h>
 #include"AnimationStructure.h"
 #include"AnimationResource.h"
-#include"../Skeleton/SkeletonComponent.h"
+#include"../Bone/BoneComponent.h"
 
 class AnimationPlayer
 {
@@ -22,7 +22,7 @@ public:
 	AnimationPlayer() = default;
 	~AnimationPlayer() = default;
 
-	void Init(const AnimationResource* resource, SkeletonComponent* skeletonComponent);
+	void Init(const AnimationResource* resource, BoneComponent* skeletonComponent);
 
 	void Update(float deltaTime);
 	
@@ -43,7 +43,7 @@ private:
 
 	const AnimationResource* resource = nullptr;
 
-	SkeletonComponent* skeletonComponent = nullptr;	//操作する対象ボーン
+	BoneComponent* skeletonComponent = nullptr;	//操作する対象ボーン
 
 	//再生状態
 	AnimationState state;

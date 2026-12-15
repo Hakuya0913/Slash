@@ -32,7 +32,7 @@ struct BoneWeight
 
 };
 
-struct Bone
+struct ModelBone
 {
 
 	std::string name;
