@@ -38,7 +38,6 @@ Bone BoneBuilder::Build(
 		BoneInfo boneInfo;
 
 		boneInfo.name = bone.name;
-		boneInfo.offsetMatrix = bone.offsetMatrix;
 		boneInfo.parentIndex = -1;
 
 		//バインドポーズ初期化
@@ -77,7 +76,7 @@ Bone BoneBuilder::Build(
 					break;
 				}
 
-				//親NodeがBoneが確認
+				//親NodeがBoneか確認
 				const int32_t parentBoneIndex = nodeToBoneIndex[parentNodeIndex];
 
 				//親NodeがBoneの場合

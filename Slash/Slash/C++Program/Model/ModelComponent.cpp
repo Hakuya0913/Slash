@@ -271,6 +271,10 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 	//Assimpから取得したBoneWeightを一時的にすべて保持
 	std::vector<std::vector<BoneWeight>> temporaryWeights(result.vertices.size());
 
+	//Meshで使用するBone情報を初期化
+	result.bones.clear();
+	result.boneWeights.resize(result.vertices.size());
+
 	for (UINT i = 0; i < mesh->mNumBones; ++i)
 	{
 
@@ -313,7 +317,6 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 				return false;
 			}
 
-			bone.offsetMatrix = ConvertMatrix(aiBone->mOffsetMatrix);
 			boneIndex = static_cast<uint32_t>(bones.size());
 
 			bones.emplace_back(bone);
@@ -321,7 +324,12 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 		}
 
 		//このMeshで使用するBoneとして登録
-		result.boneIndices.emplace_back(boneIndex);
+		MeshBone meshBone;
+
+		meshBone.boneIndex = boneIndex;
+		meshBone.offsetMatrix = ConvertMatrix(aiBone->mOffsetMatrix);
+
+		result.bones.emplace_back(std::move(meshBone));
 
 		//VertexWeightを一時保存
 		for (UINT j = 0; j < aiBone->mNumWeights; ++j)
@@ -343,47 +351,45 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 
 		}
 
-		//各VertexのNoneWeightを最大4本に制限
-		result.boneWeights.resize(result.vertices.size());
+	}
 
-		for (size_t vertexIndex = 0; vertexIndex < temporaryWeights.size(); ++vertexIndex)
+	//各VertexのNoneWeightを最大4本に制限
+	for (size_t vertexIndex = 0; vertexIndex < temporaryWeights.size(); ++vertexIndex)
+	{
+
+		auto& sourceWeights = temporaryWeights[vertexIndex];
+		auto& destinationWeights = result.boneWeights[vertexIndex];
+
+		//Weightの降順に並べる
+		std::sort(sourceWeights.begin(), sourceWeights.end(),
+			[](const BoneWeight& a, const BoneWeight& b)
+			{
+				return a.weight > b.weight;
+			}
+		);
+
+		//上位４つのボーンを採用
+		const size_t count = std::min(sourceWeights.size(), static_cast<size_t>(Mesh::MaxBoneInfluences));
+
+		float totalWeight = 0.0f;
+
+		for (size_t i = 0; i < count; ++i)
 		{
 
-			auto& sourceWeights = temporaryWeights[vertexIndex];
-			auto& destinationWeights = result.boneWeights[vertexIndex];
+			destinationWeights[i] = sourceWeights[i];
 
-			//Weightの大きさ順に並べる
-			std::sort(sourceWeights.begin(), sourceWeights.end(),
-				[](const BoneWeight& a, const BoneWeight& b)
-				{
-					return a.weight > b.weight;
-				}
-			);
+			totalWeight += sourceWeights[i].weight;
 
-			//上位４つのボーンを採用
-			const size_t count = std::min(sourceWeights.size(), static_cast<size_t>(Mesh::MaxBoneInfluences));
+		}
 
-			float totalWeight = 0.0f;
+		//weightを正規化
+		if (totalWeight > 0.0f)
+		{
 
 			for (size_t i = 0; i < count; ++i)
 			{
 
-				destinationWeights[i] = sourceWeights[i];
-
-				totalWeight += sourceWeights[i].weight;
-
-			}
-
-			//weightを正規化
-			if (totalWeight > 0.0f)
-			{
-
-				for (size_t i = 0; i < count; ++i)
-				{
-
-					destinationWeights[i].weight /= totalWeight;
-
-				}
+				destinationWeights[i].weight /= totalWeight;
 
 			}
 
@@ -391,6 +397,7 @@ bool ModelComponent::LoadBones(const aiMesh* mesh, Mesh& result)
 
 	}
 
+	//VertexにBoneWeightを反映
 	for (size_t vertexIndex = 0; vertexIndex < result.vertices.size(); ++vertexIndex)
 	{
 

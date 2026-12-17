@@ -40,13 +40,22 @@ struct ModelBone
 	//Node配列上でのBoneの位置
 	uint32_t nodeIndex = 0;
 
+};
+
+struct MeshBone
+{
+
+	//るBoneインデックス
+	uint32_t boneIndex = 0;
+
+	//このMeshにおけるoffsetMatrix
 	//Mesh空間 -> Bone空間
 	DirectX::XMFLOAT4X4 offsetMatrix =
 	{
-		1.0f, 0.0f, 0.0f, 0.0f,
-		0.0f, 1.0f, 0.0f, 0.0f,
-		0.0f, 0.0f, 1.0f, 0.0f,
-		0.0f, 0.0f, 0.0f, 1.0f
+		1.0f,0.0f,0.0f,0.0f,
+		0.0f,1.0f,0.0f,0.0f,
+		0.0f,0.0f,1.0f,0.0f,
+		0.0f,0.0f,0.0f,1.0f
 	};
 
 };
@@ -64,8 +73,8 @@ struct Mesh
 	//各頂点が影響を受けるBone
 	std::vector<std::array<BoneWeight, MaxBoneInfluences>> boneWeights;
 
-	std::vector<uint32_t> boneIndices;	//このMeshで使用するBoneインデックス
-	uint32_t materialIndex = 0;			//このMeshで使用するマテリアル
+	std::vector<MeshBone> bones;	//このMeshで使用するBone情報
+	uint32_t materialIndex = 0;		//このMeshで使用するマテリアル
 
 };
 
