@@ -22,7 +22,7 @@ public:
 	AnimationPlayer() = default;
 	~AnimationPlayer() = default;
 
-	void Init(const AnimationResource* resource, BoneComponent* skeletonComponent);
+	void Init(const AnimationResource* resource, BoneComponent* boneComponent);
 
 	void Update(float deltaTime);
 	
@@ -43,7 +43,7 @@ private:
 
 	const AnimationResource* resource = nullptr;
 
-	BoneComponent* skeletonComponent = nullptr;	//操作する対象ボーン
+	BoneComponent* boneComponent = nullptr;	//操作する対象ボーン
 
 	//再生状態
 	AnimationState state;

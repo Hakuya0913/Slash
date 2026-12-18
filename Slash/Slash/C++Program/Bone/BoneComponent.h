@@ -24,15 +24,16 @@ public:
 	void ResetPose();
 
 	//Getter
-	Bone& GetSkeleton() { return skeleton; }
+	Bone& GetBone() { return bone; }
 	BonePose& GetPose() { return pose; }
 	BoneTransform& GetBoneTransform(size_t boneIndex) { return pose.boneTransforms.at(boneIndex); }
-	size_t GetBoneCount() const { return pose.boneTransforms.size(); }
+	size_t GetBoneCount() const { return bone.bones.size(); }
+	size_t GetPoseBoneCount() const { return pose.boneTransforms.size(); }
 	bool HasPose() const { return pose.boneTransforms.empty() == false; }	//Poseが設定されているか
 
 private:
 
-	Bone skeleton;	//ボーン本体
+	Bone bone;	//ボーン本体
 	BonePose pose;	//ボーンの現在の姿勢
 
 };

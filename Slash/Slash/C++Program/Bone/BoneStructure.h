@@ -19,15 +19,6 @@ struct BoneInfo
 	//親ボーンインデックス
 	int32_t parentIndex = -1;
 
-	//Model空間から見たボーンの逆バインド行列
-	DirectX::XMFLOAT4X4 offsetMatrix =
-	{
-		1.0f,0.0f,0.0f,0.0f,
-		0.0f,1.0f,0.0f,0.0f,
-		0.0f,0.0f,1.0f,0.0f,
-		0.0f,0.0f,0.0f,1.0f
-	};
-
 	//バインドポーズ時のローカル変換行列
 	DirectX::XMFLOAT4X4 bindLocalTransform =
 	{

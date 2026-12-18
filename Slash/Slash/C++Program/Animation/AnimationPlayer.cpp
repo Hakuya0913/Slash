@@ -5,11 +5,11 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-void AnimationPlayer::Init(const AnimationResource* resource, BoneComponent* skeletonComponent)
+void AnimationPlayer::Init(const AnimationResource* resource, BoneComponent* boneComponent)
 {
 
 	this->resource = resource;
-	this->skeletonComponent = skeletonComponent;
+	this->boneComponent = boneComponent;
 
 }
 
@@ -92,10 +92,10 @@ void AnimationPlayer::Reset()
 
 	state = AnimationState{};
 
-	if (skeletonComponent != nullptr)
+	if (boneComponent != nullptr)
 	{
 
-		skeletonComponent->ResetPose();
+		boneComponent->ResetPose();
 
 	}
 
@@ -139,7 +139,7 @@ const AnimationClip* AnimationPlayer::GetCurrentAnimationClip() const
 void AnimationPlayer::UpdatePose()
 {
 
-	if (skeletonComponent == nullptr || resource == nullptr)
+	if (boneComponent == nullptr || resource == nullptr)
 	{
 		return;
 	}
@@ -151,8 +151,8 @@ void AnimationPlayer::UpdatePose()
 		return;
 	}
 
-	auto& pose = skeletonComponent->GetPose();
-	auto& skeleton = skeletonComponent->GetSkeleton();
+	auto& pose = boneComponent->GetPose();
+	auto& skeleton = boneComponent->GetBone();
 
 	pose = AnimationEvaluation::Evaluate(*clip, skeleton, state.currentTime);
 

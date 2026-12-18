@@ -18,7 +18,7 @@ public:
 	AnimationComponent() = default;
 	~AnimationComponent() = default;
 
-	void Init(const AnimationResource* resource, BoneComponent* skeleton);
+	void Init(const AnimationResource* resource, BoneComponent* boneComponent);
 
 	void Update(float deltaTime);
 
@@ -33,7 +33,7 @@ public:
 
 	const AnimationResource* GetResource() const { return resource; }
 	const AnimationPlayer& GetPlayer() const { return player; }
-	const BoneComponent* GetSkeleton() const { return skeletonComponent; }
+	const BoneComponent* GetBoneCompo() const { return boneComponent; }
 	
 	bool IsPlaying() const { return player.IsPlaying(); }
 	int32_t GetCurrentAnimationIndex() const { return player.GetCurrentAnimationIndex(); }
@@ -44,6 +44,6 @@ private:
 
 	AnimationPlayer player;
 
-	BoneComponent* skeletonComponent = nullptr;
+	BoneComponent* boneComponent = nullptr;
 
 };

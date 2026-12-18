@@ -1,13 +1,13 @@
 #include"BoneComponent.h"
 
-void BoneComponent::Init(const Bone& skeleton)
+void BoneComponent::Init(const Bone& bone)
 {
 
-	this->skeleton = skeleton;
+	this->bone = bone;
 
 	pose.boneTransforms.clear();
 
-	pose.boneTransforms.resize(skeleton.bones.size());
+	pose.boneTransforms.resize(bone.bones.size());
 
 	ResetPose();
 
@@ -16,7 +16,7 @@ void BoneComponent::Init(const Bone& skeleton)
 void BoneComponent::ResetPose()
 {
 	
-	//å…¨ãƒœãƒ¼ãƒ³ã®Transformã‚’å˜ä½è¡Œåˆ—ã«åˆæœŸåŒ–
+	//‘Sƒ{[ƒ“‚ÌTransform‚ğ’PˆÊs—ñ‚É‰Šú‰»
 	for (auto& bone : pose.boneTransforms)
 	{
 		bone.localTransform = DirectX::SimpleMath::Matrix::Identity;

@@ -1,18 +1,23 @@
 #include"AnimationComponent.h"
 
-void AnimationComponent::Init(const AnimationResource* resource, BoneComponent* skeleton)
+void AnimationComponent::Init(const AnimationResource* resource, BoneComponent* bone)
 {
+
+	if (resource == nullptr || bone == nullptr)
+	{
+		return;
+	}
 
 	this->resource = resource;
 
-	player.Init(resource, skeleton);
+	player.Init(resource, bone);
 
 }
 
 void AnimationComponent::Update(float deltaTime)
 {
 
-	if (resource == nullptr)
+	if (resource == nullptr || boneComponent == nullptr)
 	{
 		return;
 	}
@@ -25,9 +30,8 @@ void AnimationComponent::Release()
 {
 
 	player.Reset();
-	skeletonComponent = nullptr;
-	player.Reset();
 
+	boneComponent = nullptr;
 	resource = nullptr;
 
 }
@@ -35,7 +39,7 @@ void AnimationComponent::Release()
 void AnimationComponent::Play(int32_t animationIndex, bool isLoop, float playbackSpeed)
 {
 
-	if (resource == nullptr)
+	if (resource == nullptr || boneComponent == nullptr)
 	{
 		return;
 	}
