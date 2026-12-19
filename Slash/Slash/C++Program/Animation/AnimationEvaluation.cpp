@@ -7,14 +7,14 @@ using namespace DirectX::SimpleMath;
 
 BonePose AnimationEvaluation::Evaluate(
 	const AnimationClip& clip,
-	const Bone& skeleton,
+	const Bone& bone,
 	float time
 )
 {
 
 	BonePose pose;
 
-	pose.boneTransforms.resize(skeleton.bones.size());
+	pose.boneTransforms.resize(bone.bones.size());
 
 	//clipの時間内に収める
 	float evaluateTime = time;
@@ -30,10 +30,10 @@ BonePose AnimationEvaluation::Evaluate(
 	}
 
 	//Skeletonにあるボーンを順に評価
-	for (size_t boneIndex = 0; boneIndex < skeleton.bones.size(); ++boneIndex)
+	for (size_t boneIndex = 0; boneIndex < bone.bones.size(); ++boneIndex)
 	{
 
-		const BoneInfo& bone = skeleton.bones[boneIndex];
+		const BoneInfo& boneInfo = bone.bones[boneIndex];
 
 		const BoneAnimation* animation = nullptr;
 
@@ -41,7 +41,7 @@ BonePose AnimationEvaluation::Evaluate(
 		for (const BoneAnimation& boneAnimation : clip.boneAnimations)
 		{
 
-			if (boneAnimation.boneName == bone.name)
+			if (boneAnimation.boneName == boneInfo.name)
 			{
 
 				animation = &boneAnimation;
@@ -52,35 +52,22 @@ BonePose AnimationEvaluation::Evaluate(
 
 		}
 
-		Matrix localTransform = Matrix::Identity;
-
-		if (animation != nullptr)
+		//Animationがないとき
+		if (animation == nullptr)
 		{
 
-			BoneTransform boneTransform;
+			pose.boneTransforms[boneIndex].localTransform = boneInfo.bindLocalTransform;
 
-			boneTransform = EvaluateSingleBone(*animation, evaluateTime);
-
-			localTransform = boneTransform.localTransform;
+			continue;
 
 		}
 
-		//親ボーンがある場合親のTransformを適用
-		if (bone.parentIndex >= 0 &&
-			static_cast<size_t>(bone.parentIndex) < pose.boneTransforms.size())
-		{
-
-			const Matrix& parentTransform = pose.boneTransforms[bone.parentIndex].localTransform;
-
-			pose.boneTransforms[boneIndex].localTransform = parentTransform * localTransform;
-
-		}
-		else
-		{
-
-			pose.boneTransforms[boneIndex].localTransform = localTransform;
-
-		}
+		pose.boneTransforms[boneIndex] =
+			EvaluateSingleBone(
+				*animation,
+				boneInfo.bindLocalTransform,
+				evaluateTime
+			);
 
 	}
 
@@ -88,33 +75,50 @@ BonePose AnimationEvaluation::Evaluate(
 
 }
 
-BoneTransform AnimationEvaluation::EvaluateSingleBone(const BoneAnimation& animation, float time)
+BoneTransform AnimationEvaluation::EvaluateSingleBone(const BoneAnimation& animation, const XMFLOAT4X4& bindLocalTransform, float time)
 {
 
-	const Vector3	 position = EvaluatePosition(animation, time);
-	const Quaternion rotation = EvaluateRotation(animation, time);
-	const Vector3	 scale = EvaluateScale(animation, time);
+	Matrix bindMatrix(bindLocalTransform);
+
+	Vector3 bindPosition;
+	Quaternion bindRotation;
+	Vector3 bindScale;
+
+	//バインドポーズをSRTに分解
+	if (bindMatrix.Decompose(bindScale, bindRotation, bindPosition) == false)
+	{
+
+		BoneTransform result;
+		result.localTransform = bindLocalTransform;
+
+		return result;
+
+	}
+
+	//各要素の評価
+	const Vector3 position = EvaluatePosition(animation, time, bindPosition);
+	const Quaternion rotation = EvaluateRotation(animation, time, bindRotation);
+	const Vector3 scale = EvaluateScale(animation, time, bindScale);
 
 	BoneTransform result;
 
-	result.localTransform =
-		Matrix::CreateScale(scale) *
-		Matrix::CreateFromQuaternion(rotation) *
-		Matrix::CreateTranslation(position);
+	result.localTransform = Matrix::CreateScale(scale) * 
+							Matrix::CreateFromQuaternion(rotation) * 
+							Matrix::CreateTranslation(position);
 
 	return result;
 
 }
 
 //Position評価
-Vector3 AnimationEvaluation::EvaluatePosition(const BoneAnimation& animation, float time)
+Vector3 AnimationEvaluation::EvaluatePosition(const BoneAnimation& animation, float time, const Vector3& defaultPosition)
 {
 
 	const auto& keys = animation.positionKeys;
 
 	if (keys.empty() == true)
 	{
-		return Vector3::Zero;
+		return defaultPosition;
 	}
 
 	if (keys.size() == 1)
@@ -164,14 +168,14 @@ Vector3 AnimationEvaluation::EvaluatePosition(const BoneAnimation& animation, fl
 }
 
 //Rotation評価
-Quaternion AnimationEvaluation::EvaluateRotation(const BoneAnimation& animation, float time)
+Quaternion AnimationEvaluation::EvaluateRotation(const BoneAnimation& animation, float time, const Quaternion& defaultRotation)
 {
 
 	const auto& keys = animation.rotationKeys;
 
 	if (keys.empty() == true)
 	{
-		return Quaternion::Identity;
+		return defaultRotation;
 	}
 
 	if (keys.size() == 1)
@@ -222,14 +226,14 @@ Quaternion AnimationEvaluation::EvaluateRotation(const BoneAnimation& animation,
 }
 
 //Scale評価
-Vector3 AnimationEvaluation::EvaluateScale(const BoneAnimation& animation, float time)
+Vector3 AnimationEvaluation::EvaluateScale(const BoneAnimation& animation, float time, const Vector3& defaultScale)
 {
 
 	const auto& keys = animation.scaleKeys;
 
 	if (keys.empty() == true)
 	{
-		return Vector3::One;
+		return defaultScale;
 	}
 
 	if (keys.size() == 1)

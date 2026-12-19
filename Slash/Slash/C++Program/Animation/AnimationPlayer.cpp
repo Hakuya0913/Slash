@@ -8,6 +8,8 @@ using namespace DirectX::SimpleMath;
 void AnimationPlayer::Init(const AnimationResource* resource, BoneComponent* boneComponent)
 {
 
+	Reset();
+
 	this->resource = resource;
 	this->boneComponent = boneComponent;
 
