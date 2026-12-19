@@ -521,12 +521,12 @@ void ModelRenderer::Render(
 
 			}
 
-			context->PSSetShaderResources(0, 1, shaderResourceViews);
-
-			//DrawCall
-			context->DrawIndexed(meshResource.indexCount, 0, 0);
-
 		}
+
+		context->PSSetShaderResources(0, 1, shaderResourceViews);
+
+		//DrawCall
+		context->DrawIndexed(meshResource.indexCount, 0, 0);
 
 	}
 

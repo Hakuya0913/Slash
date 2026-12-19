@@ -13,6 +13,7 @@ Rendererクラスで使用し、共通化できる構造体をまとめるファイル
 #include<array>
 
 #include"../Utility/ComPtr.h"
+#include"../Model/ModelStructure.h"
 
 struct TransformData
 {
@@ -32,8 +33,8 @@ struct MeshResource
 	uint32_t indexCount = 0;
 	uint32_t materialIndex = 0;
 
-	//このメッシュが使用するボーンインデックス
-	std::vector<uint32_t> boneIndices;
+	//このMeshが使用するBone情報
+	std::vector<MeshBone> bones;
 
 };
 

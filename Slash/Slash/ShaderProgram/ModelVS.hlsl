@@ -45,7 +45,7 @@ VSOutput main(VSInput input)
         skinnedPosition += mul(position, boneMatrices[input.boneIndices.z]) * input.boneWeights.z;
         skinnedPosition += mul(position, boneMatrices[input.boneIndices.w]) * input.boneWeights.w;
         
-        position = skinnedPosition;
+        position = skinnedPosition / totalWeight;
         
     }
     

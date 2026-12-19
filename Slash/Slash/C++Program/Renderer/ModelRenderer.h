@@ -48,7 +48,10 @@ private:
 	//更新処理
 	void UpdateTransformBuffer(const TransformComponent& transform);
 	void UpdateMaterialBuffer(const Material& material);
-	void UpdateBoneBuffer(const ModelComponent& model, const BoneComponent& skeleton);
+
+	//Bone変換・スキニング行列更新
+	void UpdateBoneTransforms(const BoneComponent& boneComponent);
+	void UpdateBoneBuffer(const Mesh& mesh);
 
 	//DX11Object
 	ComPtr<ID3D11Device> device;
@@ -65,6 +68,9 @@ private:
 	TransformData transformData{};
 	MaterialData materialData{};
 	BoneData boneData{};
+
+	//Boneのグローバル変換
+	std::vector<DirectX::SimpleMath::Matrix> globalBoneTransforms;
 
 	//Shader
 	ComPtr<ID3D11VertexShader> vertexShader;

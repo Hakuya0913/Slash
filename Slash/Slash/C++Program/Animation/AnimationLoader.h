@@ -15,10 +15,21 @@ AnimationResourceを作成する
 #include"AnimationStructure.h"
 #include"AnimationResource.h"
 
-namespace AnimationLoader
+class AnimationLoader
 {
+public:
 
-	//Animaton読み込み
-	bool Load(const std::string& filePath, AnimationResource& resource);
+	//FBXモデルから一つのAnimaton読み込み
+	static bool Load(const std::string& filePath, AnimationResource& resource);
 
-}
+private:
+
+	static bool LoadScene(const aiScene* scene, AnimationResource& resource);
+	static bool LoadAnimationClips(const aiScene* scene, std::vector<AnimationClip>& animationClips);
+	static bool LoadAnimationClip(const aiAnimation* animation, AnimationClip& result);
+	static bool LoadBoneAnimation(const aiNodeAnim* channel, BoneAnimation& result);
+	
+	static DirectX::XMFLOAT3 ConvertFLOAT3(const aiVector3D& vector);
+	static DirectX::SimpleMath::Quaternion ConvertQuaternion(const aiQuaternion& quaternion);
+
+};

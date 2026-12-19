@@ -12,9 +12,9 @@ cbuffer MaterialBuffer : register(b1)
     
     float4 baseColor;
     
-    float meallic;
+    float metallic;
     float roughness;
-    float ambientOcculusion;
+    float ambientOcclusion;
     float padding;
     
     float3 emissiveColor;
