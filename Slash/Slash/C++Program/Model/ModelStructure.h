@@ -45,11 +45,10 @@ struct ModelBone
 struct MeshBone
 {
 
-	//るBoneインデックス
+	//Model全体におけるBoneインデックス
 	uint32_t boneIndex = 0;
 
 	//このMeshにおけるoffsetMatrix
-	//Mesh空間 -> Bone空間
 	DirectX::XMFLOAT4X4 offsetMatrix =
 	{
 		1.0f,0.0f,0.0f,0.0f,

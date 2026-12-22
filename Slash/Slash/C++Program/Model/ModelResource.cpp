@@ -18,6 +18,12 @@ bool ModelResource::Create(ID3D11Device* device, const ModelComponent& model)
 		return false;
 	}
 
+	//BoneBufferの制限を超えるボーンは使用しない
+	if (model.GetBoneCount() > BoneData::MaxSkinningBones)
+	{
+		return false;
+	}
+
 	if (CreateMeshResources(device, model) == false)
 	{
 		Release();
@@ -47,6 +53,11 @@ bool ModelResource::CreateMeshResources(
 	const ModelComponent& model
 )
 {
+
+	if (device == nullptr)
+	{
+		return false;
+	}
 
 	meshResources.reserve(model.GetMeshCount());
 
@@ -82,23 +93,38 @@ bool ModelResource::CreateMeshResource(
 	const auto& mesh = model.GetMesh(meshIndex);
 
 	MeshResource resource{};
-
 	resource.indexCount = static_cast<uint32_t>(mesh.indices.size());
 	resource.materialIndex = mesh.materialIndex;
-	resource.boneIndices = mesh.boneIndices;
+	resource.bones = mesh.bones;	//meshのBone情報をコピー
 
-	if (!CreateVertexBuffer(
+	//BoneIndexの範囲チェック
+	for (const MeshBone& meshBone : resource.bones)
+	{
+
+		if (meshBone.boneIndex >= model.GetBoneCount())
+		{
+			return false;
+		}
+
+		if (meshBone.boneIndex >= BoneData::MaxSkinningBones)
+		{
+			return false;
+		}
+
+	}
+
+	if (CreateVertexBuffer(
 		device,
 		mesh.vertices,
-		resource))
+		resource) == false)
 	{
 		return false;
 	}
 
-	if (!CreateIndexBuffer(
+	if (CreateIndexBuffer(
 		device,
 		mesh.indices,
-		resource))
+		resource) == false)
 	{
 		return false;
 	}
